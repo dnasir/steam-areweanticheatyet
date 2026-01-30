@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Steam × AWACY (Local Proxy)</title>
+
+    <!-- Material 3 (Material Web) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" nonce="{{NONCE}}">
+      import 'https://esm.run/@material/web@1.5.0/all.js';
+      import { styles as typescaleStyles } from 'https://esm.run/@material/web@1.5.0/typography/md-typescale-styles.js';
+      document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+    </script>
+
+    <!-- Chart.js -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+      integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="md-typescale-title-large">Steam × AreWeAntiCheatYet</div>
+      <div class="md-typescale-body-medium muted">
+        Fetches your owned Steam games and cross-references them with the <a href="https://areweanticheatyet.com/" target="_blank">AreWeAntiCheatYet.com</a> database.
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="row two">
+          <md-outlined-text-field
+            id="steamid"
+            label="SteamID64"
+            supporting-text="Example: 7656119XXXXXXXXXX"
+            required
+          ></md-outlined-text-field>
+          <div>
+            <md-outlined-text-field
+              id="apikey"
+              label="Steam Web API Key"
+              type="password"
+              required
+              class="w-100"
+            ></md-outlined-text-field>
+            <div
+              class="md-typescale-body-small muted"
+              style="padding: 4px 16px 0"
+            >
+              Get your key at
+              <a
+                href="https://steamcommunity.com/dev/apikey"
+                target="_blank"
+                rel="noreferrer"
+              >
+                steamcommunity.com/dev/apikey
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <md-filled-button id="runBtn">
+            Fetch + Cross-reference
+          </md-filled-button>
+          <md-outlined-button id="clearBtn">Clear results</md-outlined-button>
+          <span class="pill" id="stats">
+            Owned: 0 · Matched: 0 · Not in AWACY: 0
+          </span>
+        </div>
+
+        <div id="msg" style="margin-top: 12px"></div>
+      </section>
+
+      <div class="grid two" style="margin-top: 16px">
+        <section class="card">
+          <div class="md-typescale-title-medium">Breakdown (pie)</div>
+          <div class="md-typescale-body-small muted">
+            Categorised by AWACY <code>status</code>.
+          </div>
+          <div style="margin-top: 12px">
+            <canvas id="pie" height="260"></canvas>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="md-typescale-title-medium">Counts</div>
+          <div style="margin-top: 12px; overflow: auto">
+            <table id="countsTable">
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th class="nowrap">Count</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top: 16px; overflow: auto">
+        <div class="md-typescale-title-medium">Matched games (in AWACY)</div>
+        <div style="margin-top: 12px">
+          <table id="matchesTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th class="nowrap">AppID</th>
+                <th class="nowrap">Status</th>
+                <th>Anti-cheats</th>
+                <th class="nowrap">AWACY</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 16px; overflow: auto">
+        <div class="md-typescale-title-medium">
+          Owned games not found in AWACY
+        </div>
+        <div style="margin-top: 12px">
+          <table id="notFoundTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th class="nowrap">AppID</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js" nonce="{{NONCE}}"></script>
+  </body>
+</html>
